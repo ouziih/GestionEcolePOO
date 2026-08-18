@@ -5,7 +5,30 @@
 //     role VARCHAR(50) NOT null
 // );
 
-class Role{
+class Role {
     private ?int $id = null;
     private string $role; 
-};
+
+    public function __construct(?int $id, string $role) {
+        $this->id = $id;
+        $this->role = $role;
+    }
+
+    public function getId(): ?int {
+        return $this->id;
+    }
+
+    public function setId(?int $id): self {
+        $this->id = $id;
+        return $this;
+    }
+
+    public function getRole(): string {
+        return $this->role;
+    }
+
+    public function setRole(string $role): self {
+        $this->role = $role;
+        return $this;
+    }
+}

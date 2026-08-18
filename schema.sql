@@ -71,5 +71,12 @@ CREATE Table inscriptions(
 
 
 
+CREATE TABLE transferts(
+    id SERIAL PRIMARY KEY,
+    typeTransfert VARCHAR(50) NOT NULL,
+    id_inscription int REFERENCES ins
+);
+
+
 
 
