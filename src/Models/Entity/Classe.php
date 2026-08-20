@@ -6,12 +6,14 @@
 //     nom VARCHAR(50) NOT null unique
 // );
 
+
+
 class Classe {
     private ?int $id = null;
     private Etablissement $etablissement;
     private string $classe; 
 
-    public function __construct(?int $id, Etablissement $etablissement, string $classe) {
+    public function __construct(?int $id,Etablissement $etablissement, string $classe) {
         $this->id = $id;
         $this->etablissement = $etablissement;
         $this->classe = $classe;
@@ -42,5 +44,10 @@ class Classe {
     public function setClasse(string $classe): self {
         $this->classe = $classe;
         return $this;
+    }
+
+    public static function toEntity(stdClass $obj) : self {
+         $res = new self(id: $obj->id,etablissement: Etablissement::toEntity($obj),classe: $obj->classe);
+         return $res;
     }
 }

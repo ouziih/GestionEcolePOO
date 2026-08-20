@@ -7,7 +7,7 @@ class EtablissementRepo{
         $sql = "SELECT * FROM etablissements where id = :id";
         $row = Database::select($sql, ["id" => $id]);
         if (!empty($row)) {
-            $etablissement = new Etablissement($row['id'], $row['nom']);
+            $etablissement = Etablissement::toEntity($row[0]);
             return $etablissement;
         }
         return null;

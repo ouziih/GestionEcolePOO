@@ -19,11 +19,11 @@ class Eleve {
     private string $nom;
     private string $numero;
     private string $adresse;
-    private Statut $statut;
+    private StatutInscription $statut;
 
 
-    public function __construct(?int $id, Responsable $responsable, string $ref, string $prenom, string $nom, string $numero, string $adresse, Statut $statut) {
-        $this->id = $id;
+    public function __construct( Responsable $responsable, string $ref, string $prenom, string $nom, string $numero, string $adresse, StatutInscription $statut) {
+        
         $this->responsable = $responsable;
         $this->ref = $ref;
         $this->prenom = $prenom;
@@ -96,12 +96,24 @@ class Eleve {
         return $this;
     }
 
-    public function getStatut(): Statut {
+    public function getStatut(): StatutInscription {
         return $this->statut;
     }
 
-    public function setStatut(Statut $statut): self {
+    public function setStatut(StatutInscription $statut): self {
         $this->statut = $statut;
         return $this;
+    }
+
+    public static function toEntity(stdClass $obj) : self {
+        return new self(
+            responsable: Responsable::toEntity($obj),
+            ref:$obj->ref,
+            prenom: $obj->prenom,
+            nom: $obj->nom,
+            numero: $obj->numero,
+            adresse: $obj->adresse,
+            statut: StatutInscription::EN_ATTENTE
+        );
     }
 }

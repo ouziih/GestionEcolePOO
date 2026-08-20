@@ -8,6 +8,7 @@
 //     id_utilisateur int REFERENCES utilisateurs(id)
 
 // );
+require_once dirname(__DIR__)."/Entity/StatutInscription.php";
 
 class Inscription {
     private ?int $id;
@@ -15,13 +16,15 @@ class Inscription {
     private AnneeScolaire $annee;
     private Classe $classe;
     private Utilisateur $utilisateur;
+    private StatutInscription $statut;
 
-     public function __construct(?int $id, Eleve $eleve, AnneeScolaire $annee, Classe $classe, Utilisateur $utilisateur) {
-        $this->id = $id;
+     public function __construct(Eleve $eleve, AnneeScolaire $annee, Classe $classe, Utilisateur $utilisateur, StatutInscription $statut = StatutInscription::EN_ATTENTE) {
         $this->eleve = $eleve;
         $this->annee = $annee;
         $this->classe = $classe;
         $this->utilisateur = $utilisateur;
+        $this->statut = $statut;
+
     }
 
     public function getId(): ?int {
@@ -67,5 +70,21 @@ class Inscription {
     public function setUtilisateur(Utilisateur $utilisateur): self {
         $this->utilisateur = $utilisateur;
         return $this;
+    }
+
+       public function getStatut(): StatutInscription
+    {
+        return $this->statut;
+    }
+
+    public function setStatut(StatutInscription $statut): void
+    {
+        $this->statut = $statut;
+    }
+
+
+    public static function toEntity(stdClass $obj): self
+    {
+        return new Inscription(Eleve::toEntity($obj), Anneescolaire::toEntity($obj), Classe::toEntity($obj),Utilisateur::toEntity($obj));
     }
 }

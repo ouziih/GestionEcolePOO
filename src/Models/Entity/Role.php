@@ -9,8 +9,7 @@ class Role {
     private ?int $id = null;
     private string $role; 
 
-    public function __construct(?int $id, string $role) {
-        $this->id = $id;
+    public function __construct(string $role) {
         $this->role = $role;
     }
 
@@ -31,4 +30,9 @@ class Role {
         $this->role = $role;
         return $this;
     }
+
+
+    public static function toEntity(stdClass $obj) : self {
+        return new self(role: $obj->role);
+    }    
 }

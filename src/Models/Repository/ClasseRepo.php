@@ -8,12 +8,16 @@ class ClasseRepo
 {
 
        public static function findAll():array{
-        $sql = "SELECT * FROM statuts";
+        $sql = "SELECT c.id, c.nom as classe, e.id, e.nom as etablissement 
+        FROM classes c inner join etablissements e on c.id_etablissement=e.id";
         $rows = Database::select($sql, [],false);
-        $statuts = [];
+        $classes = [];
+        
         foreach ($rows as $row) {
-            $statuts[]=new Statut($row['id'],  $row['nom']);
+            
+            $classes[]=Classe::toEntity($row);
+
         }
-        return $statuts;
+        return $classes;
     }
 };

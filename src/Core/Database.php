@@ -7,21 +7,22 @@ class Database
 
     public static function getInstance(): ?PDO
     {
-       
+        try {
+            $host = 'localhost';
+            $dbname = 'gestionecole';
+            $user = 'ousmanegn';
+            $password = 'ousmaneGN';
 
-                $host = 'localhost';
-                $dbname = 'store';
-                $user = 'ousmanesm';
-                $password = 'ousmaneSM';
+            $dsnPostgres = "pgsql:host=$host;dbname=$dbname;";
 
-                $dsnPostgres = "pgsql:host=$host;dbname=$dbname;";
-
-                return new PDO($dsnPostgres, $user, $password, [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                ]);
-            
-
+            return new PDO($dsnPostgres, $user, $password, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ
+            ]);
+        } catch (\PDOException $e) {
+            error_log("Connexion PostgreSQL échouée : " . $e->getMessage());
+            return null;
+        }
     }
 
     public static function select(string $sql, array $datas = [], bool $single = true): array
@@ -33,7 +34,6 @@ class Database
         $statement->execute($datas);
 
         $result = $single ? $statement->fetch() : $statement->fetchAll();
-
         return $result;
     }
 

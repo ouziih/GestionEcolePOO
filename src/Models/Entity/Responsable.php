@@ -11,12 +11,13 @@
 class Responsable {
     private ?int $id;
     private string $prenom;
+    private string $nom;
     private string $numero;
     private string $adresse;
 
-    public function __construct(?int $id, string $prenom, string $numero, string $adresse) {
-        $this->id = $id;
+    public function __construct(string $prenom, string $nom ,string $numero, string $adresse) {
         $this->prenom = $prenom;
+        $this->nom = $nom;
         $this->numero = $numero;
         $this->adresse = $adresse;
     }
@@ -39,6 +40,17 @@ class Responsable {
         return $this;
     }
 
+
+    public function setNom(string $nom): self {
+        $this->nom = $nom;
+        return $this;
+    }
+
+    public function getNom(): string {
+        return $this->nom;
+    }
+
+    
     public function getNumero(): string {
         return $this->numero;
     }
@@ -55,5 +67,15 @@ class Responsable {
     public function setAdresse(string $adresse): self {
         $this->adresse = $adresse;
         return $this;
+    }
+
+    public static function toEntity(stdClass $obj): self
+    {
+        return new self(
+            prenom: $obj->prenom_responsable,
+            nom: $obj->nom_responsable,
+            numero: $obj->numero,
+            adresse: $obj->adresse
+        );
     }
 }

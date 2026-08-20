@@ -17,8 +17,7 @@ class Utilisateur {
     private string $password;
     private Role $role;
 
-    public function __construct(?int $id, string $prenom, string $nom, string $login, string $password, Role $role) {
-        $this->id = $id;
+    public function __construct(string $prenom, string $nom, string $login, string $password, Role $role) {
         $this->prenom = $prenom;
         $this->nom = $nom;
         $this->login = $login;
@@ -78,6 +77,17 @@ class Utilisateur {
     public function setRole(Role $role): self {
         $this->role = $role;
         return $this;
+    }
+
+     public static function toEntity(stdClass $obj): self
+    {
+        return new self(
+            prenom: $obj->prenom,
+            nom: $obj->nom,
+            login: $obj->login,
+            password: $obj->password,
+            role: Role::toEntity($obj)
+        );
     }
 }
 

@@ -9,8 +9,7 @@ class AnneeScolaire {
     private ?int $id;
     private string $annee;
 
-     public function __construct(?int $id, string $annee) {
-        $this->id = $id;
+     public function __construct(string $annee) {
         $this->annee = $annee;
     }
 
@@ -30,5 +29,9 @@ class AnneeScolaire {
     public function setAnnee(string $annee): self {
         $this->annee = $annee;
         return $this;
+    }
+
+    public static function toEntity(stdClass $obj) : self {
+        return new self(annee: $obj->annee);
     }
 }

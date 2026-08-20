@@ -9,7 +9,7 @@ class Etablissement {
     private ?int $id = null;
     private string $etablissement; 
 
-    public function __construct(?int $id, string $etablissement) {
+    public function __construct(?int $id,string $etablissement) {
         $this->id = $id;
         $this->etablissement = $etablissement;
     }
@@ -30,5 +30,10 @@ class Etablissement {
     public function setEtablissement(string $etablissement): self {
         $this->etablissement = $etablissement;
         return $this;
+    }
+
+     public static function toEntity(stdClass $obj): self
+    {   
+        return new self(id:$obj->id,etablissement: $obj->etablissement);
     }
 }
